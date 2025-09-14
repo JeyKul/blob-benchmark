@@ -1,21 +1,108 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Particle Performance Demo</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Split Bench v2 — Box Blur + 3D</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-    <div class="controls">
-        <div class="slider-container">
-            <label for="particleSlider">Particle Count:</label>
-            <input type="range" id="particleSlider" min="0" max="2000" value="500">
-            <span id="particleCount">500</span>
-        </div>
-        <div class="fps-counter">FPS: 60 | Particles: 500</div>
+  <div class="controls" role="region" aria-label="controls">
+    <div class="row">
+      <label for="modeSelect">Background</label>
+      <select id="modeSelect">
+        <option value="particles">Particles</option>
+        <option value="3d">3D Model</option>
+      </select>
+
+      <label for="rendererSelect">Renderer</label>
+      <select id="rendererSelect">
+        <option value="webgl">WebGL2 (GPU)</option>
+        <option value="canvas">Canvas2D</option>
+        <option value="dom">DOM</option>
+      </select>
+
+      <button id="wakeToggle" class="small">Wake Lock</button>
     </div>
-    <div class="particle-container"></div>
-    <script src="script.js"></script>
+
+    <div class="row">
+      <label for="particleSlider">Particles</label>
+      <input id="particleSlider" type="range" min="0" max="20000" value="4000" />
+      <div class="value"><span id="particleCount">4000</span></div>
+      <input id="particleOverride" placeholder="override" type="number" style="width:80px;" />
+    </div>
+
+    <div class="row">
+      <label for="objCount">3D Count</label>
+      <input id="objCount" type="range" min="1" max="5" value="1" />
+      <div class="value"><span id="objCountVal">1</span></div>
+      <input id="objCountOverride" placeholder="override" type="number" style="width:80px;" />
+    </div>
+
+    <div class="row">
+      <label for="objSubdiv">3D Subdiv</label>
+      <select id="objSubdiv">
+        <option value="1">1</option><option value="2" selected>2</option><option value="3">3</option>
+      </select>
+
+      <label for="objScale">3D Scale</label>
+      <input id="objScale" type="range" min="1" max="200" value="40" />
+      <div class="value"><span id="objScaleVal">40</span></div>
+      <input id="objScaleOverride" placeholder="override" type="number" style="width:80px;" />
+    </div>
+
+    <hr />
+
+    <div class="row">
+      <label for="boxCount">Boxes</label>
+      <input id="boxCount" type="range" min="0" max="5" value="2" />
+      <div class="value"><span id="boxCountVal">2</span></div>
+      <input id="boxCountOverride" placeholder="override" type="number" style="width:80px;" />
+    </div>
+
+    <div class="row">
+      <label for="boxSize">Box size (%)</label>
+      <input id="boxSize" type="range" min="10" max="90" value="40" />
+      <div class="value"><span id="boxSizeVal">40%</span></div>
+      <input id="boxSizeOverride" placeholder="override" type="number" style="width:80px;" />
+    </div>
+
+    <div class="row">
+      <label for="boxBlur">Box blur radius</label>
+      <input id="boxBlur" type="range" min="1" max="40" value="12" />
+      <div class="value"><span id="boxBlurVal">12</span></div>
+      <input id="boxBlurOverride" placeholder="override" type="number" style="width:80px;" />
+    </div>
+
+    <div class="row">
+      <label for="boxIter">Box blur iter</label>
+      <input id="boxIter" type="range" min="1" max="4" value="2" />
+      <div class="value"><span id="boxIterVal">2</span></div>
+      <input id="boxIterOverride" placeholder="override" type="number" style="width:80px;" />
+    </div>
+
+    <hr />
+
+    <div class="row">
+      <label>Benchmarks</label>
+      <button id="runAll" class="small">Run All</button>
+      <button id="runCurrent" class="small">Run Current</button>
+      <button id="stopBtn" class="small" disabled>Cancel</button>
+    </div>
+
+    <div class="row">
+      <div style="flex:1;">
+        <div class="fps-counter" id="bench">FPS: -- | avg: -- ms</div>
+      </div>
+    </div>
+
+    <div class="muted">Override inputs allow values beyond sliders. Bench will rotate through modes and mutate box blur.</div>
+
+    <div class="results" id="results"><pre>[results]</pre></div>
+  </div>
+
+  <div id="container" class="particle-container"></div>
+
+  <script type="module" src="main.js"></script>
 </body>
 </html>
